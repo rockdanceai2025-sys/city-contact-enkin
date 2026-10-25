@@ -34,29 +34,7 @@ CSS・JS・画像をすべて埋め込んだ1ファイル版です。ダウン�
 サーバーなしでそのまま開けます。
 ※ 内容を更新したら `python3 tools/build-preview.py` で作り直してください。
 
-### 2. パスワード付きの確認用ページとして公開する（クライアント向け）
-
-公開先：`rockdanceai2025-sys/tsumugi-lp`（別リポジトリ／public）
-
-- URL：<https://rockdanceai2025-sys.github.io/tsumugi-lp/>
-- パスワード：`tsumugi2026`
-
-公開リポジトリには**暗号化した `site.bin` だけ**を置き、平文は置きません。
-URLを開くとパスワード入力画面が出て、正しいパスワードを入れたときだけ
-ブラウザの中で復号されてLPが表示されます。
-
-更新するときは、このフォルダで次を実行し、できた `site.bin` を
-`tsumugi-lp` リポジトリに置き換えてプッシュします。
-
-```bash
-python3 tools/build-preview.py                 # preview.html を作り直す
-node tools/build-encrypted.js tsumugi2026      # site.bin を作り直す
-```
-
-パスワード入力画面の雛形は `preview-gate/index.html` です
-（配色・屋号を変えたいときはこちらを編集）。
-
-### 3. ローカルでサーバーを立てる
+### 2. ローカルでサーバーを立てる
 
 ```bash
 python3 -m http.server 8000
@@ -83,11 +61,11 @@ python3 -m http.server 8000
 | --- | --- | --- |
 | 受付時間 | 8:00〜20:00（土日祝も対応・年中無休） | ヘッダー／FV／CVエリア／フッター／追従バー |
 
-差し替えたあとは、必ず次を実行してプレビューと公開用データを作り直してください。
+差し替えたあとは、次を実行してアップロード用データを作り直してください。
 
 ```bash
-python3 tools/build-preview.py
-node tools/build-encrypted.js tsumugi2026
+python3 tools/build-preview.py     # 確認用の1ファイル版
+python3 tools/build-xserver.py     # サーバーへアップロードする一式
 ```
 
 ### 申し込みフォームの動き
