@@ -257,6 +257,12 @@ table { border-collapse: collapse; width: 100%; }
   box-shadow: var(--shadow-sm);
 }
 .p-fv__badge svg { width: 17px; height: 17px; flex: none; }
+/* 資格表示のバッジ。サービス内容と区別するため紺系にする。 */
+.p-fv__badge--qual {
+  border-color: rgba(35, 65, 95, .35);
+  color: var(--c-navy);
+}
+.p-fv__badge--qual svg { color: var(--c-navy); }
 .p-fv__visual { position: relative; }
 .p-fv__figure {
   position: relative;

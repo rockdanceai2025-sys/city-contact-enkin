@@ -166,9 +166,18 @@ async function browserScan(htmlPath) {
   try { ({ chromium } = require('playwright')); }
   catch (e) { console.log('  （playwright が無いので計算値の検査は省略します）\n'); return { bad: [], declared: [] }; }
 
+  // Chromium の置き場所は環境によって chrome-linux / chrome-linux64 と変わるので、実体を探す。
   const dir = '/opt/pw-browsers';
-  const found = fs.existsSync(dir) ? fs.readdirSync(dir).filter((d) => d.startsWith('chromium-')) : [];
-  const opts = found.length ? { executablePath: `${dir}/${found[0]}/chrome-linux/chrome` } : {};
+  const cands = [];
+  if (fs.existsSync(dir)) {
+    for (const d of fs.readdirSync(dir).filter((d) => d.startsWith('chromium-'))) {
+      for (const sub of ['chrome-linux64', 'chrome-linux']) {
+        cands.push(`${dir}/${d}/${sub}/chrome`);
+      }
+    }
+  }
+  const exe = cands.find((f) => fs.existsSync(f));
+  const opts = exe ? { executablePath: exe } : {};
 
   const b = await chromium.launch(opts);
   const p = await b.newPage();

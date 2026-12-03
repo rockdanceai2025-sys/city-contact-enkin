@@ -285,6 +285,12 @@ table { border-collapse: collapse; width: 100%; }
   box-shadow: var(--shadow-sm);
 }
 .p-fv__badge svg { width: 17px; height: 17px; flex: none; }
+/* 資格表示のバッジ。サービス内容と区別するため紺系にする。 */
+.p-fv__badge--qual {
+  border-color: rgba(35, 65, 95, .35);
+  color: var(--c-navy);
+}
+.p-fv__badge--qual svg { color: var(--c-navy); }
 .p-fv__visual { position: relative; }
 .p-fv__figure {
   position: relative;
@@ -1207,6 +1213,7 @@ table { border-collapse: collapse; width: 100%; }
       </p>
       <ul class="p-fv__badges">
         <li class="p-fv__badge"><svg aria-hidden="true"><use href="#i-check"></use></svg>お見積もり後の追加料金 一切なし</li>
+        <li class="p-fv__badge p-fv__badge--qual"><svg aria-hidden="true"><use href="#i-check"></use></svg>遺品整理士 在席</li>
         <li class="p-fv__badge"><svg aria-hidden="true"><use href="#i-check"></use></svg>立ち会い不要・鍵のお預かり対応</li>
         <li class="p-fv__badge"><svg aria-hidden="true"><use href="#i-check"></use></svg>供養・高価買取に対応</li>
       </ul>
@@ -1841,6 +1848,7 @@ table { border-collapse: collapse; width: 100%; }
       </div>
       <dl class="l-footer__dl">
         <dt>屋号</dt><dd>片づけ処 つむぎ</dd>
+        <dt>代表者</dt><dd>土山 満</dd>
         <dt>所在地</dt><dd>福岡県久留米市国分町</dd>
         <dt>電話番号</dt><dd><a href="tel:0120373880">0120-373-880</a></dd>
         <dt>メール</dt><dd><a href="mailto:tsumugi@tsumugi-lp.net">tsumugi@tsumugi-lp.net</a></dd>
