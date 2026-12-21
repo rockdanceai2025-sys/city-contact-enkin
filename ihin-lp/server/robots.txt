@@ -1,0 +1,7 @@
+# 片づけ処 つむぎ（https://tsumugi-lp.net/）
+# 検索エンジンにすべてのページの巡回を許可します。
+
+User-agent: *
+Allow: /
+
+Sitemap: https://tsumugi-lp.net/sitemap.xml

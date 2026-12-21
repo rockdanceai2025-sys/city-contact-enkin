@@ -40,10 +40,16 @@ def main() -> None:
         f"<script>\n{js}\n</script>",
     )
 
-    # 画像（SVG）を data URI に置き換える
+    # 画像を data URI に置き換える。
+    # ただし https://tsumugi-lp.net/assets/img/... のような絶対URL（OGPや
+    # 構造化データで使う本番のURL）は、そのまま残す。直前が "/" でないものだけ置換する。
     for img in sorted((ROOT / "assets/img").iterdir()):
         if img.suffix.lower() in MIME:
-            html = html.replace(f"assets/img/{img.name}", data_uri(img))
+            html = re.sub(
+                r"(?<![/\w.-])" + re.escape(f"assets/img/{img.name}"),
+                lambda _m, _u=data_uri(img): _u,
+                html,
+            )
 
     out = ROOT / "preview.html"
     out.write_text(html, encoding="utf-8")
