@@ -1005,6 +1005,81 @@ table { border-collapse: collapse; width: 100%; }
   color: var(--c-text-sub);
 }
 
+/* =========================================================
+   よくあるご質問（details/summary のアコーディオン）
+   JavaScriptを使わないので、折りたたんでいても本文はHTMLに
+   含まれる。検索エンジンからは全文が読める。
+   ========================================================= */
+.p-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.p-faq__item {
+  background: #fff;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.p-faq__item[open] { border-color: rgba(184, 122, 68, .45); }
+.p-faq__q {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  list-style: none;
+  padding: 22px 62px 22px 58px;
+  font-family: var(--font-serif);
+  font-size: 18.5px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--c-navy);
+}
+.p-faq__q::-webkit-details-marker { display: none; }
+/* 左の Q マーク */
+.p-faq__q::before {
+  content: "Q";
+  position: absolute;
+  left: 22px;
+  top: 21px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--c-earth);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 26px;
+  text-align: center;
+}
+/* 右の開閉マーク（＋ / −） */
+.p-faq__q::after {
+  content: "";
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  margin-top: -7px;
+  background:
+    linear-gradient(var(--c-earth), var(--c-earth)) center/15px 2.5px no-repeat,
+    linear-gradient(var(--c-earth), var(--c-earth)) center/2.5px 15px no-repeat;
+  transition: transform .22s ease;
+}
+.p-faq__item[open] .p-faq__q::after {
+  background: linear-gradient(var(--c-earth), var(--c-earth)) center/15px 2.5px no-repeat;
+  transform: rotate(180deg);
+}
+.p-faq__q:hover { background: var(--c-cream); }
+.p-faq__q:focus-visible { outline: 3px solid var(--c-navy-mid); outline-offset: -3px; }
+.p-faq__a {
+  padding: 0 26px 24px 58px;
+  border-top: 1px solid var(--c-line);
+  margin-top: -1px;
+}
+.p-faq__a p { padding-top: 20px; }
+
 /* ---------------------------------------------------------
    LINE相談カード（電話・フォームの下に全幅で置く）
    --------------------------------------------------------- */
@@ -1151,6 +1226,10 @@ table { border-collapse: collapse; width: 100%; }
   .l-header__cta { display: none; }
   .l-header__name { font-size: 17px; }
   .l-fixbar { display: flex; }
+  .p-faq__q { padding: 18px 48px 18px 50px; font-size: 17px; }
+  .p-faq__q::before { left: 16px; top: 18px; }
+  .p-faq__q::after { right: 18px; }
+  .p-faq__a { padding: 0 20px 20px 50px; }
   .p-cv__line { padding: 30px 22px 28px; }
   /* スマホでは自分の画面のQRを読み取れないので、ボタンだけ見せる */
   .p-cv__line-qr { display: none; }
