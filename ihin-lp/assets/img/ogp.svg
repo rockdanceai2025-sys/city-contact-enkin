@@ -14,8 +14,8 @@
   <rect x="0" y="0" width="1200" height="14" fill="#23415f"/>
 
   <g transform="translate(88 132)">
-    <rect x="0" y="0" width="230" height="46" rx="23" fill="#23415f"/>
-    <text x="115" y="31" font-family="'Noto Sans JP',sans-serif" font-size="21" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="1">福岡県全域 対応</text>
+    <rect x="0" y="0" width="276" height="46" rx="23" fill="#23415f"/>
+    <text x="138" y="31" font-family="'Noto Sans JP',sans-serif" font-size="21" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="1">福岡・佐賀・日田 対応</text>
   </g>
 
   <text x="88" y="286" font-family="'Noto Serif JP',serif" font-size="66" font-weight="bold" fill="#17304a" letter-spacing="1">想い出を、</text>
