@@ -52,7 +52,7 @@
   "description": "福岡県全域の遺品整理・実家じまい・生前整理・空き家整理。お見積もり後の追加料金は一切なし。立ち会い不要の鍵お預かり対応、合同供養の手配、家財・骨董品の買取相殺までワンストップで承ります。",
   "telephone": "0120-373-880",
   "email": "tsumugi@tsumugi-lp.net",
-  "priceRange": "¥25,000〜¥400,000",
+  "priceRange": "¥25,000〜",
   "currenciesAccepted": "JPY",
   "address": {
     "@type": "PostalAddress",
@@ -166,6 +166,14 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "お見積もりだけでもお願いできますか。費用はかかりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "お見積もり・出張費・キャンセル料は、すべて無料です。お見積もり後に無理な営業や、しつこいご連絡は一切いたしません。「まだ何も決まっていない」という段階でも、どうぞお気軽にご相談ください。"
+      }
+    },
+    {
+      "@type": "Question",
       "name": "お見積もりのあとに、追加料金が発生することはありませんか？",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -185,15 +193,7 @@
       "name": "対応エリアはどこまでですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "久留米市を拠点に、福岡県全域へお伺いします。一部、訪問できない地域がございますので、まずはお電話またはLINEでお住まいの地域をお知らせください。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "お見積もりだけでもお願いできますか。費用はかかりますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "お見積もり・出張費・キャンセル料は、すべて無料です。お見積もり後に無理な営業や、しつこいご連絡は一切いたしません。「まだ何も決まっていない」という段階でも、どうぞお気軽にご相談ください。"
+        "text": "久留米市を拠点に、福岡・佐賀・日田（一部訪問できない地域がございます）へお伺いします。まずはお電話またはLINEで、お住まいの地域をお知らせください。"
       }
     },
     {
@@ -217,7 +217,7 @@
       "name": "どんな業者か不安です。資格はありますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "遺品整理士が在席しております。また、買取を行うための古物商許可を、福岡県公安委員会より受けています（第904011610007号）。"
+        "text": "一般社団法人 遺品整理士認定協会の認定を受けた遺品整理士が在席しております（認定番号 第IS63384号）。また、買取を行うための古物商許可を、福岡県公安委員会より受けています（第904011610007号）。"
       }
     },
     {
@@ -315,6 +315,12 @@
           <svg aria-hidden="true"><use href="#i-mail"></use></svg>
           <span><span class="c-btn__main">無料Web見積もり</span><span class="c-btn__sub">24時間受付・無料</span></span>
         </a>
+        <!-- LINE QR：ボタンと同じ高さに揃える。スマホでは自分の画面を
+             読み取れないので非表示にする（CSS側） -->
+        <div class="p-fv__qr">
+          <img src="assets/img/line-qr.png" alt="片づけ処 つむぎ 公式LINE 友だち追加用QRコード" width="360" height="360">
+          <span class="p-fv__qr-cap">LINEで相談</span>
+        </div>
       </div>
     </div>
     <div class="p-fv__visual">
@@ -548,25 +554,25 @@
         <tbody>
           <tr>
             <th scope="row">1R・1K</th>
-            <td><span class="p-price__yen">25,000円<small>〜80,000円</small></span></td>
+            <td><span class="p-price__yen">25,000円<small>〜</small></span></td>
             <td><span class="p-price__time">2〜4時間</span></td>
             <td><span class="p-price__staff">2名</span></td>
           </tr>
           <tr>
             <th scope="row">1DK・1LDK</th>
-            <td><span class="p-price__yen">60,000円<small>〜150,000円</small></span></td>
+            <td><span class="p-price__yen">60,000円<small>〜</small></span></td>
             <td><span class="p-price__time">3〜6時間</span></td>
             <td><span class="p-price__staff">2〜3名</span></td>
           </tr>
           <tr>
             <th scope="row">2DK・2LDK</th>
-            <td><span class="p-price__yen">100,000円<small>〜250,000円</small></span></td>
+            <td><span class="p-price__yen">100,000円<small>〜</small></span></td>
             <td><span class="p-price__time">4〜8時間</span></td>
             <td><span class="p-price__staff">3〜4名</span></td>
           </tr>
           <tr>
             <th scope="row">3DK・3LDK</th>
-            <td><span class="p-price__yen">150,000円<small>〜400,000円</small></span></td>
+            <td><span class="p-price__yen">150,000円<small>〜</small></span></td>
             <td><span class="p-price__time">1〜2日</span></td>
             <td><span class="p-price__staff">4〜6名</span></td>
           </tr>
@@ -686,23 +692,24 @@
     <ul class="p-voice__list">
       <li class="p-voice__item js-fade">
         <p class="p-voice__text">
-          遠方に住む私に代わり、母の思い出の品を一つひとつ確認してくださいました。
-          「これは残されますか」と写真を送ってくださるたび、母の暮らしをもう一度たどっているようで、
-          寂しさの中にもあたたかい時間をいただきました。
+          初めての遺品整理で何から手をつけていいのか分からず困っていましたが、親身になって相談に乗っていただきました。
+          一つひとつ丁寧に作業していただき、想像していた以上に手際が良く、スムーズに進めていただきました。
+          スタッフさんも感じが良く、安心してお任せすることができました。本当にありがとうございました。
         </p>
         <div class="p-voice__author">
           <span class="p-voice__avatar"><svg aria-hidden="true"><use href="#i-person"></use></svg></span>
-          <span><b>50代 女性</b>福岡県ご出身・東京都在住／実家じまい</span>
+          <span><b>waka 様</b>福岡県久留米市</span>
         </div>
       </li>
       <li class="p-voice__item js-fade">
         <p class="p-voice__text">
-          何社かに相談しましたが、お見積もり時の丁寧なご説明と、スタッフさんの物腰の柔らかさで決めました。
-          当日も終始ていねいで、追加のご請求も本当にありませんでした。安心してお任せできました。
+          長年そのままになっていた実家の片付けをお願いしました。お見積もりから作業終了まで丁寧なご対応で、とてもありがたかったです。
+          家具や生活用品が大量にあり、自分たちではどうにもできない状態でしたが、部屋もすっきり空になり、大変満足しています。
+          きれいに片付けていただき、家族も大変喜んでいます。
         </p>
         <div class="p-voice__author">
           <span class="p-voice__avatar"><svg aria-hidden="true"><use href="#i-person"></use></svg></span>
-          <span><b>60代 男性</b>福岡県久留米市／戸建ての遺品整理</span>
+          <span><b>Y.M. 様</b>福岡県小郡市</span>
         </div>
       </li>
     </ul>
@@ -807,6 +814,10 @@
     </div>
     <div class="p-faq__list">
       <details class="p-faq__item js-fade">
+        <summary class="p-faq__q">お見積もりだけでもお願いできますか。費用はかかりますか？</summary>
+        <div class="p-faq__a"><p>お見積もり・出張費・キャンセル料は、すべて無料です。お見積もり後に無理な営業や、しつこいご連絡は一切いたしません。「まだ何も決まっていない」という段階でも、どうぞお気軽にご相談ください。</p></div>
+      </details>
+      <details class="p-faq__item js-fade">
         <summary class="p-faq__q">お見積もりのあとに、追加料金が発生することはありませんか？</summary>
         <div class="p-faq__a"><p>一切ございません。当社は事前に必ず訪問し、しっかりとお見積もりをさせていただいたうえでご契約をお願いしています。ご提示した金額から、追加請求は行いません。「作業してみたら物が多かった」「処分費が想定より高かった」といった、あとからの上乗せもございません。お見積書は作業内容の内訳まで明記してお渡しします。</p></div>
       </details>
@@ -816,11 +827,7 @@
       </details>
       <details class="p-faq__item js-fade">
         <summary class="p-faq__q">対応エリアはどこまでですか？</summary>
-        <div class="p-faq__a"><p>久留米市を拠点に、福岡県全域へお伺いします。一部、訪問できない地域がございますので、まずはお電話またはLINEでお住まいの地域をお知らせください。</p></div>
-      </details>
-      <details class="p-faq__item js-fade">
-        <summary class="p-faq__q">お見積もりだけでもお願いできますか。費用はかかりますか？</summary>
-        <div class="p-faq__a"><p>お見積もり・出張費・キャンセル料は、すべて無料です。お見積もり後に無理な営業や、しつこいご連絡は一切いたしません。「まだ何も決まっていない」という段階でも、どうぞお気軽にご相談ください。</p></div>
+        <div class="p-faq__a"><p>久留米市を拠点に、福岡・佐賀・日田（一部訪問できない地域がございます）へお伺いします。まずはお電話またはLINEで、お住まいの地域をお知らせください。</p></div>
       </details>
       <details class="p-faq__item js-fade">
         <summary class="p-faq__q">仏壇や人形の供養もお願いできますか？</summary>
@@ -832,7 +839,7 @@
       </details>
       <details class="p-faq__item js-fade">
         <summary class="p-faq__q">どんな業者か不安です。資格はありますか？</summary>
-        <div class="p-faq__a"><p>遺品整理士が在席しております。また、買取を行うための古物商許可を、福岡県公安委員会より受けています（第904011610007号）。</p></div>
+        <div class="p-faq__a"><p>一般社団法人 遺品整理士認定協会の認定を受けた遺品整理士が在席しております（認定番号 第IS63384号）。また、買取を行うための古物商許可を、福岡県公安委員会より受けています（第904011610007号）。</p></div>
       </details>
       <details class="p-faq__item js-fade">
         <summary class="p-faq__q">受付時間を教えてください。</summary>
@@ -1017,6 +1024,7 @@
         <dt>LINE</dt><dd><a href="https://lin.ee/Zru8D04" target="_blank" rel="noopener">公式LINEで相談する</a></dd>
         <dt>受付時間</dt><dd>8:00〜20:00（土日祝も対応・年中無休）</dd>
         <dt>事業内容</dt><dd>遺品整理／生前整理／空き家整理／不用品買取／遺品供養の手配</dd>
+        <dt>保有資格</dt><dd>一般社団法人 遺品整理士認定協会 認定 遺品整理士<br>第IS63384号</dd>
         <dt>古物商許可</dt><dd>福岡県公安委員会 第904011610007号</dd>
       </dl>
     </div>
